@@ -25,6 +25,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors[] = 'Year published must be a valid year.';
     }
     if (!ctype_digit($old['quantity'])) $errors[] = 'Quantity must be 0 or more.';
+
+    if (!$errors) {
+        $stmt = $pdo->prepare(
+            "INSERT INTO books (title, author, isbn, category_id, year_published, quantity)
+             VALUES (:title, :author, :isbn, :category_id, :year_published, :quantity)"
+        );
+        $stmt->execute([
+            ':title'          => $old['title'],
+            ':author'         => $old['author'],
+            ':isbn'           => $old['isbn'],
+            ':category_id'    => (int)$old['category_id'],
+            ':year_published' => $old['year_published'] === '' ? null : (int)$old['year_published'],
+            ':quantity'       => (int)$old['quantity'],
+        ]);
+        header('Location: index.php?added=1');
+        exit;
+    }
 }
 ?>
 <!DOCTYPE html>
