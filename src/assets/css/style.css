@@ -13,3 +13,20 @@ ul { list-style: none; padding: 0; }
 li { margin: 8px 0; }
 li a { color: #2f6fed; text-decoration: none; }
 li a:hover { text-decoration: underline; }
+
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+th, td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+
+th { background: #e8edf3; }
+
+tr:hover td { background: #f9fbfd; }
