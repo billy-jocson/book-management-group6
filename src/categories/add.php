@@ -1,5 +1,16 @@
 <?php
 // src/categories/add.php: add a new category
+require_once __DIR__ . '/../config/db.php';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $name = trim($_POST['name'] ?? '');
+
+    $stmt = $pdo->prepare("INSERT INTO categories (name) VALUES (:name)");
+    $stmt->execute([':name' => $name]);
+
+    header('Location: index.php?added=1');
+    exit;
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
