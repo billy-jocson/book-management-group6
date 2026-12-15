@@ -1,0 +1,46 @@
+<?php
+// src/books/index.php: list all books
+require_once __DIR__ . '/../config/db.php';
+
+$books = $pdo->query(
+    "SELECT id, title, author, isbn, year_published, quantity
+     FROM books
+     ORDER BY id DESC"
+)->fetchAll(PDO::FETCH_ASSOC);
+?>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Books</title>
+</head>
+
+<body>
+    <h1>Books</h1>
+    <p><a href="../index.php">&larr; Home</a> | <a href="add.php">Add Book</a></p>
+
+    <table border="1" cellpadding="6">
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Author</th>
+            <th>ISBN</th>
+            <th>Year</th>
+            <th>Qty</th>
+        </tr>
+        <?php foreach ($books as $b): ?>
+            <tr>
+                <td><?= (int)$b['id'] ?></td>
+                <td><?= htmlspecialchars($b['title']) ?></td>
+                <td><?= htmlspecialchars($b['author']) ?></td>
+                <td><?= htmlspecialchars($b['isbn']) ?></td>
+                <td><?= $b['year_published'] !== null ? (int)$b['year_published'] : '' ?></td>
+                <td><?= (int)$b['quantity'] ?></td>
+            </tr>
+        <?php endforeach; ?>
+    </table>
+</body>
+
+</html>
