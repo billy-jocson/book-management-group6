@@ -64,3 +64,18 @@ button, .btn {
 button:hover, .btn:hover { background: #1f55c4; }
 .btn-danger { background: #c0392b; }
 .btn-danger:hover { background: #962d22; }
+
+.search-bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.search-bar input,
+.search-bar select {
+  width: auto;
+  flex: 1;
+  margin-top: 0;
+}
+
+.search-bar button { margin-top: 0; }
