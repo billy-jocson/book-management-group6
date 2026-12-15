@@ -30,3 +30,37 @@ th, td {
 th { background: #e8edf3; }
 
 tr:hover td { background: #f9fbfd; }
+
+
+form label {
+  display: block;
+  margin-top: 12px;
+  font-weight: bold;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 8px;
+  margin-top: 4px;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+}
+
+input.invalid, select.invalid { border-color: #c0392b; }
+.error { color: #c0392b; font-size: 0.9em; margin-top: 4px; }
+
+button, .btn {
+  display: inline-block;
+  background: #2f6fed;
+  color: #fff;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  text-decoration: none;
+  margin-top: 12px;
+}
+
+button:hover, .btn:hover { background: #1f55c4; }
+.btn-danger { background: #c0392b; }
+.btn-danger:hover { background: #962d22; }
