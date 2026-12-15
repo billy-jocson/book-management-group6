@@ -38,6 +38,7 @@ $books = $pdo->query(
                 <th>Category</th>
                 <th>Year</th>
                 <th>Qty</th>
+                <th>Actions</th>
             </tr>
             <?php foreach ($books as $b): ?>
                 <tr>
@@ -48,6 +49,10 @@ $books = $pdo->query(
                     <td><?= htmlspecialchars($b['category']) ?></td>
                     <td><?= $b['year_published'] !== null ? (int)$b['year_published'] : '' ?></td>
                     <td><?= (int)$b['quantity'] ?></td>
+                    <td>
+                        <a href="edit.php?id=<?= (int)$b['id'] ?>">Edit</a> |
+                        <a href="delete.php?id=<?= (int)$b['id'] ?>">Delete</a>
+                    </td>
                 </tr>
             <?php endforeach; ?>
         </table>
