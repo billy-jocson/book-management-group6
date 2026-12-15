@@ -3,9 +3,11 @@
 require_once __DIR__ . '/../config/db.php';
 
 $books = $pdo->query(
-    "SELECT id, title, author, isbn, year_published, quantity
-     FROM books
-     ORDER BY id DESC"
+    "SELECT b.id, b.title, b.author, b.isbn, c.name AS category,
+            b.year_published, b.quantity
+     FROM books b
+     JOIN categories c ON c.id = b.category_id
+     ORDER BY b.id DESC"
 )->fetchAll(PDO::FETCH_ASSOC);
 ?>
 <!DOCTYPE html>
@@ -27,6 +29,7 @@ $books = $pdo->query(
             <th>Title</th>
             <th>Author</th>
             <th>ISBN</th>
+            <th>Category</th>
             <th>Year</th>
             <th>Qty</th>
         </tr>
@@ -36,6 +39,7 @@ $books = $pdo->query(
                 <td><?= htmlspecialchars($b['title']) ?></td>
                 <td><?= htmlspecialchars($b['author']) ?></td>
                 <td><?= htmlspecialchars($b['isbn']) ?></td>
+                <td><?= htmlspecialchars($b['category']) ?></td>
                 <td><?= $b['year_published'] !== null ? (int)$b['year_published'] : '' ?></td>
                 <td><?= (int)$b['quantity'] ?></td>
             </tr>
