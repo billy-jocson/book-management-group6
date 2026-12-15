@@ -1,3 +1,10 @@
+<?php
+// src/books/add.php: form to add a new book
+require_once __DIR__ . '/../config/db.php';
+
+// Load categories for the dropdown
+$categories = $pdo->query("SELECT id, name FROM categories ORDER BY name")->fetchAll(PDO::FETCH_ASSOC);
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -23,6 +30,17 @@
         <p>
             <label for="isbn">ISBN</label><br>
             <input type="text" id="isbn" name="isbn" maxlength="20" required>
+        </p>
+        <p>
+            <label for="category_id">Category</label><br>
+            <select id="category_id" name="category_id" required>
+                <option value="">-- Select category --</option>
+                <?php foreach ($categories as $cat): ?>
+                    <option value="<?= (int)$cat['id'] ?>">
+                        <?= htmlspecialchars($cat['name']) ?>
+                    </option>
+                <?php endforeach; ?>
+            </select>
         </p>
         <p>
             <label for="year_published">Year published</label><br>
