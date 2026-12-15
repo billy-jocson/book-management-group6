@@ -2,14 +2,29 @@
 // src/categories/add.php: add a new category
 require_once __DIR__ . '/../config/db.php';
 
+$error = '';
+$name = '';
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $name = trim($_POST['name'] ?? '');
 
-    $stmt = $pdo->prepare("INSERT INTO categories (name) VALUES (:name)");
-    $stmt->execute([':name' => $name]);
+    if ($name === '') {
+        $error = 'Category name is required.';
+    } elseif (mb_strlen($name) > 100) {
+        $error = 'Category name must be 100 characters or fewer.';
+    } else {
+        $check = $pdo->prepare("SELECT COUNT(*) FROM categories WHERE name = :name");
+        $check->execute([':name' => $name]);
 
-    header('Location: index.php?added=1');
-    exit;
+        if ($check->fetchColumn() > 0) {
+            $error = 'That category already exists.';
+        } else {
+            $stmt = $pdo->prepare("INSERT INTO categories (name) VALUES (:name)");
+            $stmt->execute([':name' => $name]);
+            header('Location: index.php?added=1');
+            exit;
+        }
+    }
 }
 ?>
 <!DOCTYPE html>
@@ -25,10 +40,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <h1>Add Category</h1>
     <p><a href="index.php">&larr; Back to categories</a></p>
 
+    <?php if ($error): ?>
+        <p style="color:red;"><?= htmlspecialchars($error) ?></p>
+    <?php endif; ?>
     <form method="post" action="add.php">
         <p>
             <label for="name">Category name</label><br>
-            <input type="text" id="name" name="name" maxlength="100" required>
+            <input type="text" id="name" name="name" maxlength="100" required
+                value="<?= htmlspecialchars($name) ?>">
         </p>
         <button type="submit">Save Category</button>
     </form>
