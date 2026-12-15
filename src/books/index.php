@@ -23,28 +23,32 @@ $books = $pdo->query(
     <h1>Books</h1>
     <p><a href="../index.php">&larr; Home</a> | <a href="add.php">Add Book</a></p>
 
-    <table border="1" cellpadding="6">
-        <tr>
-            <th>ID</th>
-            <th>Title</th>
-            <th>Author</th>
-            <th>ISBN</th>
-            <th>Category</th>
-            <th>Year</th>
-            <th>Qty</th>
-        </tr>
-        <?php foreach ($books as $b): ?>
+    <?php if (!$books): ?>
+        <p>No books yet. <a href="add.php">Add the first one.</a></p>
+    <?php else: ?>
+        <table border="1" cellpadding="6">
             <tr>
-                <td><?= (int)$b['id'] ?></td>
-                <td><?= htmlspecialchars($b['title']) ?></td>
-                <td><?= htmlspecialchars($b['author']) ?></td>
-                <td><?= htmlspecialchars($b['isbn']) ?></td>
-                <td><?= htmlspecialchars($b['category']) ?></td>
-                <td><?= $b['year_published'] !== null ? (int)$b['year_published'] : '' ?></td>
-                <td><?= (int)$b['quantity'] ?></td>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Author</th>
+                <th>ISBN</th>
+                <th>Category</th>
+                <th>Year</th>
+                <th>Qty</th>
             </tr>
-        <?php endforeach; ?>
-    </table>
+            <?php foreach ($books as $b): ?>
+                <tr>
+                    <td><?= (int)$b['id'] ?></td>
+                    <td><?= htmlspecialchars($b['title']) ?></td>
+                    <td><?= htmlspecialchars($b['author']) ?></td>
+                    <td><?= htmlspecialchars($b['isbn']) ?></td>
+                    <td><?= htmlspecialchars($b['category']) ?></td>
+                    <td><?= $b['year_published'] !== null ? (int)$b['year_published'] : '' ?></td>
+                    <td><?= (int)$b['quantity'] ?></td>
+                </tr>
+            <?php endforeach; ?>
+        </table>
+    <?php endif; ?>
 </body>
 
 </html>
