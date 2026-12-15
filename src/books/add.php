@@ -2,8 +2,30 @@
 // src/books/add.php: form to add a new book
 require_once __DIR__ . '/../config/db.php';
 
+$errors = [];
+$old = ['title' => '', 'author' => '', 'isbn' => '', 'category_id' => '', 'year_published' => '', 'quantity' => '0'];
+
 // Load categories for the dropdown
 $categories = $pdo->query("SELECT id, name FROM categories ORDER BY name")->fetchAll(PDO::FETCH_ASSOC);
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    foreach ($old as $field => $default) {
+        $old[$field] = trim($_POST[$field] ?? '');
+    }
+
+    // Server-side validation
+    if ($old['title'] === '')  $errors[] = 'Title is required.';
+    if ($old['author'] === '') $errors[] = 'Author is required.';
+    if ($old['isbn'] === '')   $errors[] = 'ISBN is required.';
+    if (!ctype_digit($old['category_id'])) $errors[] = 'Please choose a category.';
+    if (
+        $old['year_published'] !== '' &&
+        (!ctype_digit($old['year_published']) || (int)$old['year_published'] < 1000 || (int)$old['year_published'] > (int)date('Y') + 1)
+    ) {
+        $errors[] = 'Year published must be a valid year.';
+    }
+    if (!ctype_digit($old['quantity'])) $errors[] = 'Quantity must be 0 or more.';
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -18,6 +40,13 @@ $categories = $pdo->query("SELECT id, name FROM categories ORDER BY name")->fetc
     <h1>Add Book</h1>
     <p><a href="index.php">&larr; Back to book list</a></p>
 
+    <?php if ($errors): ?>
+        <ul style="color:red;">
+            <?php foreach ($errors as $e): ?>
+                <li><?= htmlspecialchars($e) ?></li>
+            <?php endforeach; ?>
+        </ul>
+    <?php endif; ?>
     <form method="post" action="add.php">
         <p>
             <label for="title">Title</label><br>
