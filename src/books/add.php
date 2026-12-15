@@ -67,34 +67,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <form method="post" action="add.php">
         <p>
             <label for="title">Title</label><br>
-            <input type="text" id="title" name="title" maxlength="200" required>
+            <input type="text" id="title" name="title" maxlength="200" value="<?= htmlspecialchars($old['title']) ?>" required>
         </p>
         <p>
             <label for="author">Author</label><br>
-            <input type="text" id="author" name="author" maxlength="150" required>
+            <input type="text" id="author" name="author" maxlength="150" value="<?= htmlspecialchars($old['author']) ?>" required>
         </p>
         <p>
             <label for="isbn">ISBN</label><br>
-            <input type="text" id="isbn" name="isbn" maxlength="20" required>
+            <input type="text" id="isbn" name="isbn" maxlength="20" value="<?= htmlspecialchars($old['isbn']) ?>" required>
         </p>
         <p>
             <label for="category_id">Category</label><br>
             <select id="category_id" name="category_id" required>
                 <option value="">-- Select category --</option>
                 <?php foreach ($categories as $cat): ?>
-                    <option value="<?= (int)$cat['id'] ?>">
-                        <?= htmlspecialchars($cat['name']) ?>
+                    <option value="<?= (int)$cat['id'] ?>"
+                        <?= $old['category_id'] == $cat['id'] ? 'selected' : '' ?>>
                     </option>
                 <?php endforeach; ?>
             </select>
         </p>
         <p>
             <label for="year_published">Year published</label><br>
-            <input type="number" id="year_published" name="year_published" min="1000">
+            <input type="number" id="year_published" name="year_published" max="<?= date('Y') + 1 ?>" value="<?= htmlspecialchars($old['year_published']) ?>" min="1000">
         </p>
         <p>
             <label for="quantity">Quantity</label><br>
-            <input type="number" id="quantity" name="quantity" min="0" value="0" required>
+            <input type="number" id="quantity" name="quantity" min="0" value="<?= htmlspecialchars($old['quantity']) ?>" required>
         </p>
         <button type="submit">Save Book</button>
     </form>
