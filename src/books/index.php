@@ -22,6 +22,9 @@ $books = $pdo->query(
 <body>
     <h1>Books</h1>
     <p><a href="../index.php">&larr; Home</a> | <a href="add.php">Add Book</a></p>
+    <?php if (isset($_GET['added'])): ?>
+        <p style="color:green;">Book added.</p>
+    <?php endif; ?>
 
     <?php if (!$books): ?>
         <p>No books yet. <a href="add.php">Add the first one.</a></p>
