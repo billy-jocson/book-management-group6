@@ -8,6 +8,17 @@ if (!$id) {
     exit;
 }
 
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $postId = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
+    if ($postId && $postId === $id) {
+        $deleteStmt = $pdo->prepare("DELETE FROM books WHERE id = ?");
+        $deleteStmt->execute([$postId]);
+    }
+
+    header('Location: index.php');
+    exit;
+}
+
 $stmt = $pdo->prepare(
     "SELECT b.id, b.title, b.author, b.isbn, c.name AS category
      FROM books b
