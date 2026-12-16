@@ -1,5 +1,5 @@
 <?php
-// src/books/edit.php: load existing book details and categories
+// src/books/edit.php: update an existing book
 require_once __DIR__ . '/../config/db.php';
 
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
@@ -18,6 +18,64 @@ if (!$book) {
 }
 
 $categories = $pdo->query("SELECT id, name FROM categories ORDER BY name ASC")->fetchAll(PDO::FETCH_ASSOC);
+$errors = [];
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $title = trim($_POST['title'] ?? '');
+    $author = trim($_POST['author'] ?? '');
+    $isbn = trim($_POST['isbn'] ?? '');
+    $category_id = filter_input(INPUT_POST, 'category_id', FILTER_VALIDATE_INT);
+    $year_raw = trim($_POST['year_published'] ?? '');
+    $year_published = ($year_raw === '') ? null : filter_var($year_raw, FILTER_VALIDATE_INT);
+    $quantity = filter_input(INPUT_POST, 'quantity', FILTER_VALIDATE_INT);
+
+    if ($title === '') {
+        $errors[] = 'Title is required.';
+    }
+    if ($author === '') {
+        $errors[] = 'Author is required.';
+    }
+    if ($isbn === '') {
+        $errors[] = 'ISBN is required.';
+    }
+    if (!$category_id) {
+        $errors[] = 'Please select a valid category.';
+    }
+    if ($year_raw !== '' && $year_published === false) {
+        $errors[] = 'Year published must be a valid number.';
+    }
+    if ($quantity === false || $quantity < 0) {
+        $errors[] = 'Quantity must be 0 or greater.';
+    }
+
+    // Preserve submitted inputs if validation fails
+    $book['title'] = $title;
+    $book['author'] = $author;
+    $book['isbn'] = $isbn;
+    $book['category_id'] = $category_id;
+    $book['year_published'] = $year_raw === '' ? null : $year_raw;
+    $book['quantity'] = $_POST['quantity'] ?? 0;
+
+    if (empty($errors)) {
+        $updateStmt = $pdo->prepare(
+            "UPDATE books
+             SET title = ?, author = ?, isbn = ?, category_id = ?, year_published = ?, quantity = ?
+             WHERE id = ?"
+        );
+        $updateStmt->execute([
+            $title,
+            $author,
+            $isbn,
+            $category_id,
+            $year_published,
+            $quantity,
+            $id
+        ]);
+
+        header('Location: index.php');
+        exit;
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
