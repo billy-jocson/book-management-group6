@@ -1,0 +1,62 @@
+<?php
+// src/books/index.php: list all books
+require_once __DIR__ . '/../config/db.php';
+
+$books = $pdo->query(
+    "SELECT b.id, b.title, b.author, b.isbn, c.name AS category,
+            b.year_published, b.quantity
+     FROM books b
+     JOIN categories c ON c.id = b.category_id
+     ORDER BY b.id DESC"
+)->fetchAll(PDO::FETCH_ASSOC);
+?>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Books</title>
+</head>
+
+<body>
+    <h1>Books</h1>
+    <p><a href="../index.php">&larr; Home</a> | <a href="add.php">Add Book</a></p>
+    <?php if (isset($_GET['added'])): ?>
+        <p style="color:green;">Book added.</p>
+    <?php endif; ?>
+
+    <?php if (!$books): ?>
+        <p>No books yet. <a href="add.php">Add the first one.</a></p>
+    <?php else: ?>
+        <table border="1" cellpadding="6">
+            <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Author</th>
+                <th>ISBN</th>
+                <th>Category</th>
+                <th>Year</th>
+                <th>Qty</th>
+                <th>Actions</th>
+            </tr>
+            <?php foreach ($books as $b): ?>
+                <tr>
+                    <td><?= (int)$b['id'] ?></td>
+                    <td><?= htmlspecialchars($b['title']) ?></td>
+                    <td><?= htmlspecialchars($b['author']) ?></td>
+                    <td><?= htmlspecialchars($b['isbn']) ?></td>
+                    <td><?= htmlspecialchars($b['category']) ?></td>
+                    <td><?= $b['year_published'] !== null ? (int)$b['year_published'] : '' ?></td>
+                    <td><?= (int)$b['quantity'] ?></td>
+                    <td>
+                        <a href="edit.php?id=<?= (int)$b['id'] ?>">Edit</a> |
+                        <a href="delete.php?id=<?= (int)$b['id'] ?>">Delete</a>
+                    </td>
+                </tr>
+            <?php endforeach; ?>
+        </table>
+    <?php endif; ?>
+</body>
+
+</html>
