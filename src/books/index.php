@@ -65,8 +65,13 @@ $books = $stmt->fetchAll(PDO::FETCH_ASSOC);
     </form>
 
     <?php if (!$books): ?>
-        <p>No books yet. <a href="add.php">Add the first one.</a></p>
+        <?php if ($search !== '' || $categoryId !== null): ?>
+            <p>No books match your search. <a href="index.php">Clear filters</a></p>
+        <?php else: ?>
+            <p>No books yet. <a href="add.php">Add the first one.</a></p>
+        <?php endif; ?>
     <?php else: ?>
+
         <table border="1" cellpadding="6">
             <tr>
                 <th>ID</th>
