@@ -26,6 +26,22 @@ $books = $pdo->query(
         <p style="color:green;">Book added.</p>
     <?php endif; ?>
 
+        <form method="GET" action="index.php" class="search-bar">
+        <input type="text" name="q" placeholder="Search title or author"
+            value="<?= htmlspecialchars($search) ?>">
+        <select name="category_id">
+            <option value="">All categories</option>
+            <?php foreach ($categories as $c): ?>
+                <option value="<?= (int)$c['id'] ?>"
+                    <?= ($categoryId === (int)$c['id']) ? 'selected' : '' ?>>
+                    <?= htmlspecialchars($c['name']) ?>
+                </option>
+            <?php endforeach; ?>
+        </select>
+        <button type="submit">Search</button>
+        <a href="index.php">Reset</a>
+    </form>
+
     <?php if (!$books): ?>
         <p>No books yet. <a href="add.php">Add the first one.</a></p>
     <?php else: ?>
