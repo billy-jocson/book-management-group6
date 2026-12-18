@@ -48,10 +48,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html lang="en">
 
 <head>
+    <link rel="stylesheet" href="/assets/css/style.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Add Book</title>
 </head>
+
 
 <body>
     <h1>Add Book</h1>
@@ -99,6 +101,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </p>
         <button type="submit">Save Book</button>
     </form>
+    <script src="/assets/js/validate.js"></script>
 </body>
 
 </html>
