@@ -148,6 +148,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <a href="index.php">Cancel</a>
         </p>
     </form>
+    <script src="/assets/js/validate.js"></script>
 </body>
 
 </html>

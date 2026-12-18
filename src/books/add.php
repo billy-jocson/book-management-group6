@@ -54,6 +54,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <title>Add Book</title>
 </head>
 
+
 <body>
     <h1>Add Book</h1>
     <p><a href="index.php">&larr; Back to book list</a></p>
@@ -100,6 +101,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </p>
         <button type="submit">Save Book</button>
     </form>
+    <script src="/assets/js/validate.js"></script>
 </body>
 
 </html>
