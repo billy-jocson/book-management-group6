@@ -2,13 +2,35 @@
 // src/books/index.php: list all books
 require_once __DIR__ . '/../config/db.php';
 
-$books = $pdo->query(
-    "SELECT b.id, b.title, b.author, b.isbn, c.name AS category,
-            b.year_published, b.quantity
-     FROM books b
-     JOIN categories c ON c.id = b.category_id
-     ORDER BY b.id DESC"
-)->fetchAll(PDO::FETCH_ASSOC);
+$search = trim($_GET['q'] ?? '');
+$categoryId = filter_input(INPUT_GET, 'category_id', FILTER_VALIDATE_INT) ?: null;
+
+$categories = $pdo->query("SELECT id, name FROM categories ORDER BY name ASC")->fetchAll(PDO::FETCH_ASSOC);
+
+$sql = "SELECT b.id, b.title, b.author, b.isbn, c.name AS category,
+               b.year_published, b.quantity
+        FROM books b
+        JOIN categories c ON c.id = b.category_id
+        WHERE 1=1";
+$params = [];
+
+if ($search !== '') {
+    $sql .= " AND (b.title LIKE ? OR b.author LIKE ?)";
+    $like = '%' . $search . '%';
+    $params[] = $like;
+    $params[] = $like;
+}
+
+if ($categoryId !== null) {
+    $sql .= " AND b.category_id = ?";
+    $params[] = $categoryId;
+}
+
+$sql .= " ORDER BY b.id DESC";
+
+$stmt = $pdo->prepare($sql);
+$stmt->execute($params);
+$books = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -26,9 +48,30 @@ $books = $pdo->query(
         <p style="color:green;">Book added.</p>
     <?php endif; ?>
 
+        <form method="GET" action="index.php" class="search-bar">
+        <input type="text" name="q" placeholder="Search title or author"
+            value="<?= htmlspecialchars($search) ?>">
+        <select name="category_id">
+            <option value="">All categories</option>
+            <?php foreach ($categories as $c): ?>
+                <option value="<?= (int)$c['id'] ?>"
+                    <?= ($categoryId === (int)$c['id']) ? 'selected' : '' ?>>
+                    <?= htmlspecialchars($c['name']) ?>
+                </option>
+            <?php endforeach; ?>
+        </select>
+        <button type="submit">Search</button>
+        <a href="index.php">Reset</a>
+    </form>
+
     <?php if (!$books): ?>
-        <p>No books yet. <a href="add.php">Add the first one.</a></p>
+        <?php if ($search !== '' || $categoryId !== null): ?>
+            <p>No books match your search. <a href="index.php">Clear filters</a></p>
+        <?php else: ?>
+            <p>No books yet. <a href="add.php">Add the first one.</a></p>
+        <?php endif; ?>
     <?php else: ?>
+
         <table border="1" cellpadding="6">
             <tr>
                 <th>ID</th>
