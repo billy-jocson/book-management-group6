@@ -1,5 +1,5 @@
 <?php
-$pageTitle = "Book Management System";
+$pageTitle = "Library Book Manager";
 ?>
 <!DOCTYPE html>
 <html lang="en">
